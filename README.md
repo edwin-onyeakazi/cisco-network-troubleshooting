@@ -1,34 +1,48 @@
-# Network Troubleshooting — Cisco Packet Tracer Lab
+# DHCP Relay and Network Troubleshooting — Cisco Packet Tracer
 
 **Author:** Edwin Ndubuisi Onyeakazi  
-**Context:** Practical cybersecurity training in a simulated lab environment
+**Date:** 23 September 2026  
+**Context:** Cybersecurity training lab in a simulated environment
 
 ## Objective
-Diagnose DHCP and connectivity problems and validate IPv4 address assignment and network connectivity in a simulated network.
+Configure and verify DHCP relay across two separate IPv4 networks. Investigate DHCP and connectivity failures, then validate the resulting client configurations.
 
-## Tools and skills
-- Cisco Packet Tracer
-- IPv4 addressing and DHCP relay
-- Router interface and DHCP configuration review
-- Connectivity validation and structured troubleshooting
+## Topology and addressing
+Site A contains a DHCP server on the 10.0.0.0/8 network. Site B contains three DHCP clients connected through a switch on the 172.16.0.0/16 network. A router connects the two simulated networks and acts as the relay.
 
-## Methodology
-1. Investigated DHCP and connectivity issues in the simulated network.
-2. Reviewed router interfaces and DHCP settings to identify configuration problems.
-3. Validated IPv4 address assignment on the client devices.
-4. Performed connectivity tests to check packet delivery.
+| Device | IPv4 address | Role |
+|---|---|---|
+| DHCP server | 10.0.0.2 | Site A server |
+| Router – Site A | 10.0.0.1 | Server-side interface |
+| Router – Site B | 172.16.0.1 | Client gateway and relay |
+| Client 1 | 172.16.0.5 | DHCP client |
+| Client 2 | 172.16.0.6 | DHCP client |
+| Client 3 | 172.16.0.4 | DHCP client |
 
-## Findings and outcome
-- Three clients received IPv4 addresses successfully.
-- Connectivity tests achieved **0% packet loss** in the tested scenario.
-- Results demonstrate successful DHCP address assignment and connectivity within the lab's test scope, not a full assessment of network security.
+## Methodology and troubleshooting
+1. Enabled DHCP on the server and configured the Site B pool, siteBPool, for 172.16.0.0/16 with gateway 172.16.0.1.
+2. Reviewed the router Ethernet interfaces and DHCP relay configuration.
+3. During initial configuration, clients reported DHCP request failures and one early server connectivity test failed. An intermediate interface check showed Site B up/up and Site A up/down.
+4. Checked router interfaces and DHCP settings, corrected the configuration and connectivity, and repeated client DHCP and connectivity tests.
 
-## Lessons and next steps
-- Check configuration and interface status before escalating a connectivity problem.
-- Confirm actual client address assignment and connectivity after troubleshooting.
-- Document the topology, addressing plan and before/after test evidence to improve reproducibility.
+## Verification results
 
-## Evidence
-This README summarises the completed training exercise. The original Packet Tracer file, topology diagram and screenshots can be added when available; they are not included here yet.
+| Test | Observed result |
+|---|---|
+| Client 1 DHCP | 172.16.0.5 — successful |
+| Client 2 DHCP | 172.16.0.6 — successful |
+| Client 3 DHCP | 172.16.0.4 — successful |
+| Client 2 → Site B gateway | 4/4 replies, 0% packet loss |
+| Client 2 → DHCP server | 4/4 replies, 0% packet loss |
+
+All three clients obtained valid IPv4 addresses, and Client 2 successfully communicated with both the gateway and DHCP server. These results demonstrate working DHCP relay and connectivity within the tested IPv4 scope; they do not establish broader network security or IPv6/DNS functionality.
+
+## Lessons learned
+- Use interface status and DHCP configuration checks to narrow down connectivity failures.
+- Validate actual address allocation and routed connectivity rather than relying on configuration alone.
+- Record intermediate failures and final results separately to support evidence-based troubleshooting.
+
+## Supporting evidence
+The proofread Word report contains six authentic Packet Tracer screenshots: the topology, an intermediate router interface check, three successful DHCP allocations and both ping tests. The Word report, original screenshots and Packet Tracer file are not yet attached to this repository.
 
 [LinkedIn profile](https://www.linkedin.com/in/edwin-onyeakazi/)
